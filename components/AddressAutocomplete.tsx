@@ -21,13 +21,15 @@ export function AddressAutocomplete() {
   const [sessionToken, setSessionToken] = useState<string>("");
   const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
   const [loading, setLoading] = useState(false);
+  const [hasPicked, setHasPicked] = useState(false);
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [rawPlace, setRawPlace] = useState<any>(null);
   const [normalized, setNormalized] = useState<NormalizedAddress | null>(null);
 
   const abortRef = useRef<AbortController | null>(null);
-  const canSearch = query.trim().length >= 3 && Boolean(sessionToken);
+  const canSearch =
+    query.trim().length >= 3 && Boolean(sessionToken) && !hasPicked;
 
   useEffect(() => {
     setSessionToken(uuidv4());
@@ -91,6 +93,7 @@ export function AddressAutocomplete() {
   }, [suggestions]);
 
   async function onPick(placeId: string, label: string) {
+    setHasPicked(true);
     setQuery(label);
     setSuggestions([]);
 
@@ -109,6 +112,7 @@ export function AddressAutocomplete() {
   }
 
   function onReset() {
+    setHasPicked(false);
     setQuery("");
     setSuggestions([]);
     setRawPlace(null);
@@ -147,7 +151,10 @@ export function AddressAutocomplete() {
             <div className="relative">
               <input
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                onChange={(e) => {
+                  setHasPicked(false);
+                  setQuery(e.target.value);
+                }}
                 placeholder="Start typing address…"
                 className="
                   w-full rounded-xl border border-gray-300
