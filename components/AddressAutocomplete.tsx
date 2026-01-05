@@ -123,7 +123,7 @@ export function AddressAutocomplete() {
           <div className="flex items-start justify-between gap-4">
             <div>
               <h1 className="text-xl font-semibold text-gray-900">
-                Google Places Autocomplete (Next.js)
+                Google Places Autocomplete
               </h1>
               <p className="mt-1 text-sm text-gray-600">
                 Введите адрес, выберите подсказку и получите разбивку на поля.
